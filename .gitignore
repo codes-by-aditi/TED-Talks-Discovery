@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.ipynb_checkpoints/
+# Large raw dataset (only needed to rebuild artefacts); keep locally
+data/ted_talks_cleaned.csv
