@@ -1,56 +1,94 @@
-# Talkscape · TED Talks Discovery Platform
+# Talkscape – TED Talks Discovery Platform
 
-A content-based TED Talks discovery app: search and filter 4,005 talks, get recommendations from any talk you like, and explore the dataset through interactive charts.
-**Developed by Aditi Chaudhary** (Infosys Springboard internship project).
+**Talkscape** is a content-based TED Talks discovery and recommendation platform built using Python and Streamlit. It allows users to explore 4,005 TED Talks, discover similar talks, and analyze insights through interactive visualizations.
+
+**Developed by Aditi Chaudhary** | Infosys Springboard Internship Project
+
+## Live Demo
+
+[Explore Talkscape](https://ted-talks-discovery-9jznbcb7mdf52eiek7ufbx.streamlit.app/)
 
 ## Features
-- **Discover** – hero search, popular topics, most-watched and newest talks
-- **Explore** – search title/speaker/topic; filter by topic, duration, views, language; sort
-- **Recommendation Studio** – three methods (Combined text, Transcript, Topics) with similarity score and a "why" explanation; side-by-side method comparison
-- **Insights** – Plotly charts computed from the dataset, plus the offline evaluation table
-- **About** and **Privacy** pages
 
-## Methodology
-Text is cleaned (lowercase, strip links/HTML), then vectorised with TF-IDF (50,000 features, 1–2-grams, `min_df=2`, `max_df=0.95`, English stop words, sublinear TF; topics use `min_df=1`). Cosine similarity between all talks gives each talk's top-30 neighbours per method (`models/neighbors.npz`). The app only looks these up, so it is fast. Parameters match `notebooks/TED_Talks_Milestone_2_Complete.ipynb`.
+- **Discover:** Explore popular, trending, and latest TED Talks.
+- **Explore:** Search and filter talks by title, speaker, topic, views, duration, and language.
+- **Recommendations:** Discover similar talks using three methods: Combined Text, Transcript, and Topics.
+- **Insights:** Analyze TED Talks data through interactive charts and evaluation metrics.
+- **About & Privacy:** Learn about the platform and its data practices.
 
-## Evaluation
-80/20 split (seed 42), TF-IDF fitted on the 3,204-talk training catalogue only; the 801 held-out talks are queries. Relevance = TED's own `related_talks` links (weak proxy labels). Results are in `models/evaluation.json` and on the Insights page. They measure agreement with TED's links, not user satisfaction.
-Note: the original Milestone 3 notebook parsed the comma-split `related_talk_list` column and produced no metrics; `scripts/build_artifacts.py` parses the intact `related_talks` column instead.
-The app's recommendations use all 4,005 talks as the catalogue so every talk can be selected.
+## Technology Stack
 
-## Structure
+- **Language:** Python
+- **Frontend:** Streamlit
+- **Data Processing:** Pandas, NumPy
+- **NLP:** TF-IDF Vectorization
+- **Recommendation:** Cosine Similarity
+- **Visualization:** Plotly
+- **Model Storage:** Joblib, NumPy
+
+## Recommendation Methodology
+
+The platform uses TF-IDF vectorization and cosine similarity to identify similar TED Talks.
+
+Three recommendation approaches are implemented:
+1. **Combined Text:** Uses titles, descriptions, and transcripts.
+2. **Transcript:** Uses talk transcripts.
+3. **Topics:** Uses topic-based information.
+
+Precomputed similarity results make recommendations faster and more efficient.
+
+## Project Structure
+
+```text
+Aditi-TED-Talks-Discovery/
+│
+├── app.py
+├── app/
+├── views/
+├── core/
+├── scripts/
+├── data/
+├── models/
+├── notebooks/
+├── requirements.txt
+└── README.md
 ```
-app.py            entry point + navigation
-views/            home, explore, studio, insights, about, privacy
-core/             data.py (cached loading + recommend), ui.py (CSS + cards)
-scripts/          build_artifacts.py (rebuild TF-IDF neighbours + evaluation)
-data/             ted_talks_app.csv (slim dataset used by the app)
-models/           neighbors.npz, keywords.json, evaluation.json
-notebooks/        data cleaning, EDA, Milestone 2 and 3 notebooks
-```
 
-## Run locally (Windows, VS Code terminal)
-```
-cd Aditi-TED-Talks-Discovery
+## Run Locally
+
+```bash
+git clone https://github.com/codes-by-aditi/TED-Talks-Discovery.git
+
+cd TED-Talks-Discovery
+
 python -m venv .venv
+
 .venv\Scripts\activate
+
 pip install -r requirements.txt
+
 streamlit run app.py
 ```
-If PowerShell blocks activation: `Set-ExecutionPolicy -Scope Process Bypass`.
 
-Rebuild artefacts (optional; needs `data/ted_talks_cleaned.csv`, which is git-ignored because it is 89 MB):
-```
-pip install -r requirements-dev.txt
-python scripts/build_artifacts.py slim
-python scripts/build_artifacts.py transcript
-python scripts/build_artifacts.py combined
-python scripts/build_artifacts.py topics
-python scripts/build_artifacts.py merge
-```
+## Evaluation
 
-## Deploy
-Push to GitHub, then at https://share.streamlit.io choose **Create app**, repository `Aditi-TED-Talks-Discovery`, branch `main`, main file `app.py`, Deploy.
+The recommendation system is evaluated using an 80/20 train-test split, with TED's related-talk links as relevance labels.
 
-## Future improvements
-Free-text recommendations, human-judged relevance labels, hybrid/collaborative filtering if interaction data becomes available.
+Evaluation results include recommendation quality metrics and are available on the Insights page.
+
+## Future Improvements
+
+- Personalized recommendations
+- Improved relevance evaluation
+- Hybrid recommendation techniques
+- User-based recommendation history
+
+---
+
+**Project:** Talkscape – TED Talks Discovery Platform
+
+**Developer:** Aditi Chaudhary
+
+**Live Application:** https://ted-talks-discovery-9jznbcb7mdf52eiek7ufbx.streamlit.app/
+
+**GitHub Repository:** https://github.com/codes-by-aditi/TED-Talks-Discovery
