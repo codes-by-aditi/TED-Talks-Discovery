@@ -92,3 +92,5 @@ Evaluation results include recommendation quality metrics and are available on t
 **Live Application:** https://ted-talks-discovery-9jznbcb7mdf52eiek7ufbx.streamlit.app/
 
 **GitHub Repository:** https://github.com/codes-by-aditi/TED-Talks-Discovery
+<img width="5436" height="4560" alt="codes-by-aditi-ted-talks-discovery-diagram" src="https://github.com/user-attachments/assets/d9d52d9c-5746-4e72-a449-b9e86af8c11b" />
+
